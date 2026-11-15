@@ -17,15 +17,7 @@ import {
 } from '@ant-design/icons';
 
 export const sidebarPresets = {
-  maroon: {
-    name: 'Classic Maroon',
-    bg: 'bg-gradient-to-b from-[#531324] to-[#2D0A14] border-r border-[#3D0F1C]',
-    text: 'text-[#E0C3D0]',
-    activeBg: 'bg-white text-[#7A1849] shadow-lg scale-[1.02]',
-    activeText: 'text-[#7A1849]',
-    hover: 'hover:bg-white/10 hover:text-white',
-    icon: 'text-[#E0C3D0]',
-  },
+
   light: {
     name: 'Clean Light',
     bg: 'bg-white border-r border-gray-200',
@@ -34,6 +26,15 @@ export const sidebarPresets = {
     activeText: 'text-white',
     hover: 'hover:bg-[#FCF7F9] hover:text-[#7A1849]',
     icon: 'text-gray-500',
+  },
+    maroon: {
+    name: 'Classic Maroon',
+    bg: 'bg-gradient-to-b from-[#531324] to-[#2D0A14] border-r border-[#3D0F1C]',
+    text: 'text-[#E0C3D0]',
+    activeBg: 'bg-white text-[#7A1849] shadow-lg scale-[1.02]',
+    activeText: 'text-[#7A1849]',
+    hover: 'hover:bg-white/10 hover:text-white',
+    icon: 'text-[#E0C3D0]',
   },
   solid: {
     name: 'Bold Solid',

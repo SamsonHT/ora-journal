@@ -1,11 +1,12 @@
+// src/context/ThemeContext.jsx
 import React, { createContext, useContext, useState } from 'react';
 
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [sidebarTheme, setSidebarTheme] = useState('maroon');
-  const [isTopNav, setIsTopNav] = useState(false); // <-- ADDED
+  const [sidebarTheme, setSidebarTheme] = useState('light'); // ✅ Default to Clean Light
+  const [isTopNav, setIsTopNav] = useState(false);
 
   return (
     <ThemeContext.Provider value={{ 
@@ -13,8 +14,8 @@ export function ThemeProvider({ children }) {
       setIsDarkMode,
       sidebarTheme, 
       setSidebarTheme,
-      isTopNav,       // <-- ADDED
-      setIsTopNav     // <-- ADDED
+      isTopNav,
+      setIsTopNav
     }}>
       {children}
     </ThemeContext.Provider>

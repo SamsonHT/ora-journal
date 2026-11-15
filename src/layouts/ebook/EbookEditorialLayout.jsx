@@ -1,6 +1,8 @@
+// src/layouts/ebook/EbookEditorialLayout.jsx
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
+
 import { 
   AppstoreOutlined, BookOutlined, 
   UserOutlined, CheckSquareOutlined, SettingOutlined,
@@ -8,7 +10,6 @@ import {
   DownOutlined, LayoutOutlined, LogoutOutlined
 } from '@ant-design/icons';
 
-// ✅ PRESETS DEFINED DIRECTLY HERE FOR INDEPENDENT USE
 export const sidebarPresets = {
   light: {
     name: 'Clean Light',
@@ -37,6 +38,33 @@ export const sidebarPresets = {
     hover: 'hover:bg-white/10 hover:text-white',
     icon: 'text-[#F3D5E1]',
   },
+  emerald: {
+    name: 'Deep Emerald',
+    bg: 'bg-gradient-to-b from-[#064E3B] to-[#022C22] border-r border-[#065F46]',
+    text: 'text-[#A7F3D0]',
+    activeBg: 'bg-[#10B981] text-white shadow-lg',
+    activeText: 'text-white',
+    hover: 'hover:bg-[#059669]/50 hover:text-white',
+    icon: 'text-[#6EE7B7]',
+  },
+  royal: {
+    name: 'Royal Blue',
+    bg: 'bg-gradient-to-b from-[#1E3A8A] to-[#172554] border-r border-[#1E40AF]',
+    text: 'text-[#BFDBFE]',
+    activeBg: 'bg-[#3B82F6] text-white shadow-lg',
+    activeText: 'text-white',
+    hover: 'hover:bg-[#2563EB]/50 hover:text-white',
+    icon: 'text-[#93C5FD]',
+  },
+  sunset: {
+    name: 'Warm Sunset',
+    bg: 'bg-gradient-to-b from-[#7C2D12] to-[#431407] border-r border-[#9A3412]',
+    text: 'text-[#FED7AA]',
+    activeBg: 'bg-[#EA580C] text-white shadow-lg',
+    activeText: 'text-white',
+    hover: 'hover:bg-[#C2410C]/50 hover:text-white',
+    icon: 'text-[#FDBA74]',
+  },
   dark: {
     name: 'Midnight (Dark)',
     bg: 'bg-[#1A1A1A] border-r border-[#2D2D2D]',
@@ -51,18 +79,20 @@ export const sidebarPresets = {
 export default function EbookEditorialLayout({ children }) {
   const { isDarkMode, setIsDarkMode, sidebarTheme, isTopNav, setIsTopNav } = useTheme();
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
   
   const location = useLocation();
   const navigate = useNavigate();
   const currentPath = location.pathname;
 
-  // ✅ Default to 'light' if no theme is selected
-  const activePresetKey = isDarkMode ? 'dark' : (sidebarTheme || 'light');
-  const currentPreset = sidebarPresets[activePresetKey] || sidebarPresets.light;
+  const validTheme = sidebarTheme && sidebarPresets[sidebarTheme] ? sidebarTheme : 'light';
+  const activePresetKey = isDarkMode ? 'dark' : validTheme;
+  const currentPreset = sidebarPresets[activePresetKey];
 
   const bgMain = isDarkMode ? 'bg-[#121212]' : 'bg-[#F8F9FA]';
   const bgHeader = isDarkMode ? 'bg-[#1E1E1E] border-[#2D2D2D]' : 'bg-white border-gray-200';
   const bgDropdown = isDarkMode ? 'bg-[#1E1E1E] border-[#2D2D2D]' : 'bg-white border-gray-200';
+  const textMain = isDarkMode ? 'text-gray-100' : 'text-gray-900';
   const textMuted = isDarkMode ? 'text-gray-400' : 'text-gray-500';
   const borderCol = isDarkMode ? 'border-[#2D2D2D]' : 'border-gray-200';
   const inputBg = isDarkMode ? 'bg-[#2A2A2A] border-[#3D3D3D] text-white' : 'bg-gray-50 border-gray-200 text-gray-900';
@@ -75,113 +105,178 @@ export default function EbookEditorialLayout({ children }) {
     { name: 'Settings', icon: <SettingOutlined />, path: '/ebook/editorial/settings' },
   ];
 
-  const handleLogout = () => navigate('/ebook/login');
+  // Advanced active-state logic (preserved from your editorial layout)
+  const isMenuItemActive = (item) => {
+    if (item.path === '/ebook/editorial/books') {
+      return currentPath.includes('/books') || currentPath.includes('/book-details') || currentPath.includes('/screening');
+    }
+    if (item.path === '/ebook/editorial/reviewers') {
+      return currentPath.includes('/reviewers') || currentPath.includes('/assign');
+    }
+    if (item.path === '/ebook/editorial/reviews-list') {
+      return currentPath.includes('/reviews-list') || currentPath.includes('/decision-workspace');
+    }
+    return currentPath.includes(item.path);
+  };
+
+  const handleLogout = () => {
+    navigate('/ebook/login');
+  };
 
   return (
     <div className={`flex flex-col h-screen font-sans transition-colors duration-300 ${bgMain}`}>
       
-      {!isTopNav && (
-        <div className="flex flex-1 overflow-hidden">
-          {/* Sidebar */}
-          <aside className={`w-[260px] h-full flex-shrink-0 flex flex-col transition-all duration-300 ${currentPreset.bg}`}>
-            
-            {/* Logo Area */}
-            <div className={`h-[72px] flex items-center px-6 border-b ${
-              activePresetKey === 'light' ? 'border-gray-200' : 'border-white/10'
-            }`}>
+      {/* ================= TOP NAVIGATION LAYOUT ================= */}
+      {isTopNav && (
+        <div className={`flex flex-col border-b transition-colors duration-300 ${currentPreset.bg}`}>
+          <div className="h-[72px] flex items-center justify-between px-8">
+            <div className="flex items-center gap-6">
               <Link to="/ebook/editorial/dashboard" className="flex items-center gap-3">
-                <div className={`rounded-full p-1 shadow-sm ${activePresetKey === 'light' ? 'bg-white border border-gray-100' : 'bg-white'}`}>
+                <div className="bg-white rounded-full p-1 shadow-sm">
                   <img src="/oralogo.png" alt="ORA" className="h-7 w-auto" onError={(e) => e.target.style.display = 'none'} />
                 </div>
                 <div className="flex flex-col">
-                  <span className={`text-[16px] font-serif font-bold leading-tight ${
-                    activePresetKey === 'light' ? 'text-gray-900' : currentPreset.text
-                  }`}>ORA eBooks</span>
-                  <span className={`text-[9px] tracking-[0.2em] uppercase font-semibold opacity-80 ${
-                    activePresetKey === 'light' ? 'text-gray-500' : currentPreset.text
-                  }`}>Editorial</span>
+                  <span className={`text-[16px] font-serif font-bold leading-tight ${currentPreset.text}`}>ORA</span>
+                  <span className={`text-[8px] tracking-[0.2em] uppercase font-semibold opacity-80 ${currentPreset.text}`}>
+                    Editorial
+                  </span>
                 </div>
               </Link>
             </div>
 
-            {/* Navigation */}
+            <div className="flex items-center gap-3">
+              <div className="relative">
+                <button onClick={() => setShowNotifications(!showNotifications)} className={`w-8 h-8 rounded-full flex items-center justify-center relative ${currentPreset.text} hover:bg-white/10 transition-colors`}>
+                  <BellOutlined />
+                  <span className={`absolute top-2 right-2 w-1.5 h-1.5 bg-red-500 rounded-full border border-white`}></span>
+                </button>
+                {showNotifications && (
+                  <div className={`absolute right-0 mt-2 w-80 rounded-xl shadow-lg border py-2 z-50 ${bgDropdown}`}>
+                    <div className={`px-4 py-2 border-b mb-1 flex justify-between items-center ${borderCol}`}>
+                      <p className={`text-[13px] font-bold ${textMain}`}>Notifications</p>
+                      <span className="text-[10px] font-bold text-[#7A1849] bg-[#FCF7F9] px-2 py-0.5 rounded">2 New</span>
+                    </div>
+                    <div className="max-h-64 overflow-y-auto">
+                      <div className={`p-3 border-b cursor-pointer hover:bg-[#FCF7F9] dark:hover:bg-[#2A2A2A] ${borderCol}`}>
+                        <p className={`text-[12px] font-bold ${textMain}`}>New submission</p>
+                        <p className={`text-[11px] ${textMuted}`}>A new manuscript is awaiting screening.</p>
+                        <p className="text-[10px] text-gray-400 mt-1">10 mins ago</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <button onClick={() => setIsTopNav(false)} className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-[12px] font-bold border border-white/20 ${currentPreset.text} hover:bg-white/10 transition-colors`}>
+                <LayoutOutlined /> Side Layout
+              </button>
+              
+              <button onClick={() => setIsDarkMode(!isDarkMode)} className={`w-8 h-8 rounded-full flex items-center justify-center ${currentPreset.text} hover:bg-white/10 transition-colors`}>
+                {isDarkMode ? <SunOutlined /> : <MoonOutlined />}
+              </button>
+            </div>
+          </div>
+
+          <div className={`flex items-center gap-3 px-8 h-16 border-t border-white/10`}>
+            {menuItems.map((item) => {
+              const isActive = isMenuItemActive(item);
+              return (
+                <Link key={item.name} to={item.path} className={`px-4 py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-200 flex items-center gap-2 ${isActive ? currentPreset.activeBg : `${currentPreset.text} ${currentPreset.hover}`}`}>
+                  <span className="text-[15px]">{item.icon}</span> {item.name}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      <div className="flex flex-1 overflow-hidden">
+        
+        {/* ==================== SIDEBAR LAYOUT ===================== */}
+        {!isTopNav && (
+          <aside className={`w-[250px] h-full flex-shrink-0 flex flex-col transition-all duration-300 ${currentPreset.bg}`}>
+            <div className={`h-[72px] flex items-center px-6 border-b border-white/10`}>
+              <Link to="/ebook/editorial/dashboard" className="flex items-center gap-3">
+                <div className="bg-white rounded-full p-1 shadow-md">
+                  <img src="/oralogo.png" alt="ORA Logo" className="h-7 w-auto object-contain" onError={(e) => { e.target.style.display = 'none'; }} />
+                </div>
+                <div className="flex flex-col justify-center">
+                  <span className={`text-[16px] font-serif font-bold leading-tight ${currentPreset.text}`}>ORA</span>
+                  <span className={`text-[9px] tracking-[0.2em] uppercase font-semibold opacity-80 ${currentPreset.text}`}>eBook</span>
+                </div>
+              </Link>
+            </div>
+
             <div className="flex-1 overflow-y-auto py-6 px-4">
+              <div className={`mb-6 px-3 py-2 rounded-xl border border-white/10 bg-white/5`}>
+                <p className={`text-[10px] font-bold uppercase tracking-widest ${currentPreset.text} opacity-80`}>
+                  Editorial
+                </p>
+              </div>
+              
               <nav className="space-y-1.5">
                 {menuItems.map((item) => {
-                  // Advanced active-state logic to keep parent menu items highlighted on sub-pages
-                  let isActive = false;
-                  
-                  if (item.path === '/ebook/editorial/books') {
-                    isActive = currentPath.includes('/books') || currentPath.includes('/book-details') || currentPath.includes('/screening');
-                  } else if (item.path === '/ebook/editorial/reviewers') {
-                    isActive = currentPath.includes('/reviewers') || currentPath.includes('/assign');
-                  } else if (item.path === '/ebook/editorial/reviews-list') {
-                    isActive = currentPath.includes('/reviews-list') || currentPath.includes('/decision-workspace');
-                  } else {
-                    isActive = currentPath.includes(item.path);
-                  }
-
+                  const isActive = isMenuItemActive(item);
                   return (
-                    <Link 
-                      key={item.name} 
-                      to={item.path} 
-                      className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] font-semibold transition-all duration-200 ${
-                        isActive ? currentPreset.activeBg : `${currentPreset.text} ${currentPreset.hover}`
-                      }`}
-                    >
-                      <span className={`text-[16px] ${isActive ? currentPreset.activeText : currentPreset.icon}`}>
-                        {item.icon}
-                      </span> 
-                      {item.name}
+                    <Link key={item.name} to={item.path} className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] font-semibold transition-all duration-200 ${isActive ? currentPreset.activeBg : `${currentPreset.text} ${currentPreset.hover}`}`}>
+                      <span className={`text-[16px] ${isActive ? currentPreset.activeText : currentPreset.icon}`}>{item.icon}</span> {item.name}
                     </Link>
                   );
                 })}
               </nav>
             </div>
 
-            {/* User Profile Footer */}
-            <div className={`p-4 border-t ${
-              activePresetKey === 'light' ? 'border-gray-200' : 'border-white/10'
-            }`}>
+            <div className={`p-4 border-t border-white/10`}>
                <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shadow-sm ${
-                      activePresetKey === 'light' ? 'bg-[#FCF7F9] text-[#7A1849]' : 'bg-white/20 backdrop-blur-sm text-white'
-                    }`}>AM</div>
+                    <div className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shadow-sm bg-white/20 backdrop-blur-sm ${currentPreset.text}`}>
+                      AM
+                    </div>
                     <div>
-                      <p className={`text-[13px] font-bold ${
-                        activePresetKey === 'light' ? 'text-gray-900' : currentPreset.text
-                      }`}>Ava Morgan</p>
-                      <p className={`text-[10px] opacity-70 ${
-                        activePresetKey === 'light' ? 'text-gray-500' : currentPreset.text
-                      }`}>Editor-in-Chief</p>
+                      <p className={`text-[13px] font-bold ${currentPreset.text}`}>Ava Morgan</p>
+                      <p className={`text-[10px] opacity-70 ${currentPreset.text}`}>Editor-in-Chief</p>
                     </div>
                   </div>
-                  <button onClick={handleLogout} className={`p-2 rounded-lg transition-colors ${
-                    activePresetKey === 'light' 
-                      ? 'text-gray-500 hover:bg-gray-100 hover:text-red-500' 
-                      : `${currentPreset.text} hover:bg-white/10`
-                  }`}>
+                  <button onClick={handleLogout} className={`p-2 rounded-lg ${currentPreset.text} hover:bg-white/10 transition-colors`}>
                     <LogoutOutlined />
                   </button>
                </div>
             </div>
           </aside>
+        )}
 
-          {/* Main Area */}
-          <div className="flex-1 flex flex-col overflow-hidden">
-            <header className={`h-[72px] flex items-center justify-between px-6 border-b transition-colors duration-300 ${bgHeader}`}>
-              <div className="relative w-[350px]">
+        {/* ================== MAIN CONTENT AREA ==================== */}
+        <div className="flex-1 flex flex-col overflow-hidden">
+          {!isTopNav && (
+            <header className={`h-[72px] flex items-center justify-between px-8 border-b transition-colors duration-300 ${bgHeader}`}>
+              <div className="relative w-[400px]">
                 <SearchOutlined className="absolute left-3 top-2.5 text-gray-400" />
                 <input type="text" placeholder="Search books, authors, reviewers..." className={`w-full pl-9 pr-4 py-2 rounded-lg text-[13px] outline-none border ${inputBg} focus:border-[#7A1849]`} />
               </div>
 
-              <div className="flex items-center gap-4">
-                <button className={`w-8 h-8 rounded-full flex items-center justify-center relative ${isDarkMode ? 'hover:bg-gray-800 text-gray-400' : 'hover:bg-gray-100 text-gray-500'}`}>
-                  <BellOutlined />
-                  <span className={`absolute top-2 right-2 w-1.5 h-1.5 bg-red-500 rounded-full border ${isDarkMode ? 'border-[#1E1E1E]' : 'border-white'}`}></span>
-                </button>
-                
+              <div className="flex items-center gap-3">
+                <div className="relative">
+                  <button onClick={() => setShowNotifications(!showNotifications)} className={`w-8 h-8 rounded-full flex items-center justify-center relative ${isDarkMode ? 'hover:bg-gray-800 text-gray-400' : 'hover:bg-gray-100 text-gray-500'}`}>
+                    <BellOutlined />
+                    <span className={`absolute top-2 right-2 w-1.5 h-1.5 bg-red-500 rounded-full border ${isDarkMode ? 'border-[#1E1E1E]' : 'border-white'}`}></span>
+                  </button>
+                  {showNotifications && (
+                    <div className={`absolute right-0 mt-2 w-80 rounded-xl shadow-lg border py-2 z-50 ${bgDropdown}`}>
+                      <div className={`px-4 py-2 border-b mb-1 flex justify-between items-center ${borderCol}`}>
+                        <p className={`text-[13px] font-bold ${textMain}`}>Notifications</p>
+                        <span className="text-[10px] font-bold text-[#7A1849] bg-[#FCF7F9] px-2 py-0.5 rounded">2 New</span>
+                      </div>
+                      <div className="max-h-64 overflow-y-auto">
+                        <div className={`p-3 border-b cursor-pointer hover:bg-[#FCF7F9] dark:hover:bg-[#2A2A2A] ${borderCol}`}>
+                          <p className={`text-[12px] font-bold ${textMain}`}>New submission</p>
+                          <p className={`text-[11px] ${textMuted}`}>A new manuscript is awaiting screening.</p>
+                          <p className="text-[10px] text-gray-400 mt-1">10 mins ago</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
                 <button onClick={() => setIsTopNav(true)} className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-[12px] font-bold border transition-colors ${isDarkMode ? 'border-gray-700 text-gray-300 hover:bg-gray-800' : 'border-gray-300 text-gray-700 hover:bg-gray-50'}`}>
                   <LayoutOutlined /> Top Layout
                 </button>
@@ -213,16 +308,13 @@ export default function EbookEditorialLayout({ children }) {
                 </div>
               </div>
             </header>
-            
-            {/* Main Content Area */}
-            <main className="flex-1 overflow-y-auto p-4 lg:p-6">
-              <div className="w-full mx-auto max-w-[1500px]">
-                {children}
-              </div>
-            </main>
-          </div>
+          )}
+
+          <main className="flex-1 overflow-y-auto p-8">
+            {children}
+          </main>
         </div>
-      )}
+      </div>
     </div>
   );
 }

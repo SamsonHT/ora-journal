@@ -11,9 +11,8 @@ export default function Login() {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    // Simulate API login
     alert(`Logged in as ${email || 'Demo User'}`);
-    navigate('/ebook'); // Redirect after standard login
+    navigate('/ebook');
   };
 
   const handleDemoLogin = (role) => {
@@ -25,12 +24,11 @@ export default function Login() {
         navigate('/ebook/editorial/dashboard');
         break;
       case 'Content Manager':
-        // ✅ Content Manager portal is now live
         navigate('/content-manager/production');
         break;
       case 'Admin':
-        alert('Admin Portal is not built yet. Coming soon!');
-        // navigate('/ebook/admin/dashboard');
+        // ✅ eBook Admin portal is now live
+        navigate('/ebook/admin/dashboard');
         break;
       default:
         break;

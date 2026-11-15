@@ -125,6 +125,33 @@ import ReadyToPublish from './pages/ebook/content-manager/ReadyToPublish';
 import OverviewReport from './pages/ebook/content-manager/OverviewReport';
 import ManagerSettings from './pages/ebook/content-manager/ManagerSettings';
 import FinalPublishing from './pages/ebook/content-manager/FinalPublishing';
+
+// ================= EBOOK ADMIN (renamed to avoid conflict with journal admin) =================
+import EbookAdminDashboard from './pages/ebook/admin/AdminDashboard';
+import EbookAdminUsers from './pages/ebook/admin/Users';
+import EbookAdminAddUser from './pages/ebook/admin/AddUser';
+import EbookAdminViewUser from './pages/ebook/admin/ViewUser';
+import EbookAdminCategories from './pages/ebook/admin/Categories';
+import EbookAdminAddCategory from './pages/ebook/admin/AddCategory';
+import EbookAdminSettings from './pages/ebook/admin/AdminSettings';
+
+import WikiArticleDetail from './pages/wiki/public/WikiArticleDetail';
+import WikiLogin from './pages/wiki/public/WikiLogin';
+import WikiRegister from './pages/wiki/public/WikiRegister';
+import WikiSubjects from './pages/wiki/public/WikiSubjects';
+import WikiArticles from './pages/wiki/public/WikiArticles';
+import WikiCommunity from './pages/wiki/public/WikiCommunity';
+import WikiAbout from './pages/wiki/public/WikiAbout'
+// wiki contributor
+import PortalDashboard from './pages/wiki/portal/PortalDashboard';
+import PortalContributions from './pages/wiki/portal/PortalContributions';
+import PortalCreateArticle from './pages/wiki/portal/PortalCreateArticle';
+import PortalViewArticle from './pages/wiki/portal/PortalViewArticle';
+import PortalDiscussions from './pages/wiki/portal/PortalDiscussions';
+import PortalDiscussionDetail from './pages/wiki/portal/PortalDiscussionDetail';
+import PortalSettings from './pages/wiki/portal/PortalSettings';
+
+
 function App() {
   return (
     <ThemeProvider>
@@ -226,6 +253,34 @@ function App() {
 
         {/* 11. Settings (manager preferences) */}
         <Route path="/content-manager/settings" element={<ManagerSettings />} />
+
+{/* ================= EBOOK ADMIN ================= */}
+<Route path="/ebook/admin/dashboard" element={<EbookAdminDashboard />} />
+<Route path="/ebook/admin/users" element={<EbookAdminUsers />} />
+<Route path="/ebook/admin/users/add" element={<EbookAdminAddUser />} />
+<Route path="/ebook/admin/users/:id" element={<EbookAdminViewUser />} />
+<Route path="/ebook/admin/categories" element={<EbookAdminCategories />} />
+<Route path="/ebook/admin/categories/add" element={<EbookAdminAddCategory />} />
+<Route path="/ebook/admin/settings" element={<EbookAdminSettings />} />
+
+
+<Route path="/wiki/article/:slug" element={<WikiArticleDetail />} />
+<Route path="/wiki/article/sirna-gadaa" element={<WikiArticleDetail />} />
+<Route path="/wiki/login" element={<WikiLogin />} />
+<Route path="/wiki/register" element={<WikiRegister />} />
+<Route path="/wiki/subjects" element={<WikiSubjects />} />
+<Route path="/wiki/articles" element={<WikiArticles />} />
+<Route path="/wiki/community" element={<WikiCommunity />} />
+<Route path="/wiki/about" element={<WikiAbout />} />
+
+{/* wiki contributor */}
+<Route path="/wiki/portal/dashboard" element={<PortalDashboard />} />
+<Route path="/wiki/portal/contributions" element={<PortalContributions />} />
+<Route path="/wiki/portal/articles/new" element={<PortalCreateArticle />} />
+<Route path="/wiki/portal/article/:slug" element={<PortalViewArticle />} />
+<Route path="/wiki/portal/discussions" element={<PortalDiscussions />} />
+<Route path="/wiki/portal/discussions/:id" element={<PortalDiscussionDetail />} />
+<Route path="/wiki/portal/settings" element={<PortalSettings />} />
 
 
           {/* ================= JOURNAL ADMIN ================= */}
